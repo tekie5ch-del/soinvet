@@ -2,7 +2,9 @@ import os
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
+from django.conf import settings
 from django.shortcuts import render, redirect
+from decouple import config
 from user.models import *
 from .forms import *
 import requests
@@ -46,7 +48,7 @@ from django.http import FileResponse, Http404
 from django.http import FileResponse, HttpResponseNotFound
 import cv2
 import numpy as np
-from django.conf import settings
+
 from django.templatetags.static import static
 from django.utils.timezone import now
 from  .credentials import *
@@ -4353,9 +4355,12 @@ class FieldQuotationDelete(generics.DestroyAPIView):
             instance.delete()
             
             
-ZOOM_CLIENT_ID = config("ZOOM_API_KEY")
-ZOOM_CLIENT_SECRET = config("ZOOM_API_SECRET")
-ZOOM_REDIRECT_URI= config("REDIRECT_URL")
+# ZOOM_CLIENT_ID = config("ZOOM_API_KEY")
+
+ZOOM_CLIENT_ID = settings.ZOOM_CLIENT_ID
+
+ZOOM_CLIENT_SECRET = settings.ZOOM_CLIENT_SECRET
+ZOOM_REDIRECT_URI = settings.ZOOM_REDIRECT_URI
 
 #@user_passes_test(vet_check, login_url='vet-login')
 def zoom_auth(request):

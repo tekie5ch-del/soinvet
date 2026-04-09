@@ -1,5 +1,11 @@
 import os
 from pathlib import Path
+from decouple import Config, config, RepositoryEnv
+
+# Decide which env file to load
+ENV_FILE = ".env.dev" if os.environ.get("DJANGO_ENV") == "development" else ".env.prod"
+
+config = Config(RepositoryEnv(ENV_FILE))
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -18,6 +24,16 @@ DEBUG = True
 ALLOWED_HOSTS = ['*','https://4afd-154-122-78-252.ngrok-free.app']
 AGORA_APP_ID = os.getenv("AGORA_APP_ID")
 AGORA_APP_CERTIFICATE = os.getenv("AGORA_APP_CERTIFICATE")
+MPESA_SHORTCODE = config('MPESA_SHORTCODE', default='174379') # Replace '174379' with your actual default or a placeholder
+MPESA_PASSKEY = config('MPESA_PASSKEY', default='')
+CALLBACK_URL = config('CALLBACK_URL', default='')
+MPESA_API_URL = config('MPESA_API_URL', default='')
+CONSUMER_KEY = config('CONSUMER_KEY', default='')
+CONSUMER_SECRET = config('CONSUMER_SECRET', default='')
+TILL_NO = config('TILL_NO', default='')
+ZOOM_CLIENT_ID = config('ZOOM_API_KEY', default='') # This will be accessed as settings.ZOOM_CLIENT_ID
+ZOOM_CLIENT_SECRET = config('ZOOM_API_SECRET', default='')
+ZOOM_REDIRECT_URI = config('REDIRECT_URL', default='')
 
 
 # Application definition

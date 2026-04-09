@@ -1,10 +1,10 @@
-from decouple import config
+from django.conf import settings
 
-MPESA_SHORTCODE = config("MPESA_SHORTCODE")  # Your Paybill or Till Number
-MPESA_PASSKEY = config("MPESA_PASSKEY") 
-CALLBACK_URL = config("CALLBACK_URL") 
-MPESA_API_URL = config("MPESA_API_URL") 
+MPESA_SHORTCODE = settings.MPESA_SHORTCODE  # Your Paybill or Till Number
+MPESA_PASSKEY = settings.MPESA_PASSKEY
+CALLBACK_URL = settings.CALLBACK_URL
+MPESA_API_URL = settings.MPESA_API_URL
 # API Authentication
-CONSUMER_KEY = config("CONSUMER_KEY") 
-CONSUMER_SECRET =config("CONSUMER_SECRET")  
-TILL_NO =config("TILL_NO")  
+CONSUMER_KEY = settings.CONSUMER_KEY
+CONSUMER_SECRET = settings.CONSUMER_SECRET
+TILL_NO = settings.TILL_NO
